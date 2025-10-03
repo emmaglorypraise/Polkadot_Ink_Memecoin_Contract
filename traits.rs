@@ -4,6 +4,7 @@ use ink::prelude::{string::String, vec::Vec};
 
 use crate::data::PSP22Error;
 
+#[ink::trait_definition]
 pub trait PSP22 {
     /// Returns the total token supply.
     #[ink(message)]
@@ -121,6 +122,7 @@ pub trait PSP22 {
     ) -> Result<(), PSP22Error>;
 }
 
+#[ink::trait_definition]
 pub trait PSP22Metadata {
     /// Returns the token name.
     #[ink(message)]
@@ -133,6 +135,7 @@ pub trait PSP22Metadata {
     fn decimals(&self) -> u8;
 }
 
+#[ink::trait_definition]
 pub trait PSP22Burnable {
     /// Burns `value` tokens from the senders account.
     ///
@@ -151,6 +154,7 @@ pub trait PSP22Burnable {
     fn burn(&mut self, value: U256) -> Result<(), PSP22Error>;
 }
 
+#[ink::trait_definition]
 pub trait PSP22Mintable {
     /// Mints `value` tokens to the senders account.
     ///
@@ -170,6 +174,7 @@ pub trait PSP22Mintable {
     fn mint(&mut self, value: U256) -> Result<(), PSP22Error>;
 }
 
+#[ink::trait_definition]
 pub trait PSP22Permit {
     /// Allows anyone to call approve on behalf of `owner` if the signature is valid.
     /// 
